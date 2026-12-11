@@ -15,7 +15,7 @@ Treasure Cove's surviving source material connects the original 1983 development
 | 2009 | Brett Bilbrey supplies a 27-page preliminary assembly listing. |
 | 2010 | Adam Trionfo transcribes the printed source into an assembly file. |
 | 2011 | Adam Trionfo and Richard C. Degler complete the released cartridge reconstruction. |
-| 2026 | The source project gains a reproducible build, original ROM verification and illustrated architectural documentation. |
+| 2026 | The source project gains a reproducible build, original ROM verification illustrated architectural documentation and a maintained assembly with inline graphics. |
 
 The original listing preserves the developers' names for the game's routines, graphics, music and working memory. The 2010 transcription makes that vocabulary available as searchable assembly source.
 
@@ -44,7 +44,7 @@ The preliminary listing, transcription and preliminary ROM are retained as histo
 
 ## Source Materials
 
-- [Original preliminary developer listing](Treasure_Cove_Source_Code_(Preliminary_Version).pdf) — supplied by Brett Bilbrey in 2009.
+- [Original preliminary developer listing](Treasure_Cove_Source_Code_%28Preliminary_Version%29.pdf) — supplied by Brett Bilbrey in 2009.
 - [Preliminary assembly transcription](../src/original/TreasPRE.asm) — Adam Trionfo, 2010.
 - [Released cartridge reconstruction](../src/original/treasdis.asm) — Adam Trionfo and Richard C. Degler, 2011.
 - [Bally Alley source archive](https://ballyalley.com/ml/ml_source/ml_source.html).

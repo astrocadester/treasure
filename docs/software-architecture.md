@@ -12,7 +12,7 @@ The operating system includes two interpreters. An interpreter reads a sequence 
 ## Drawing the Underwater World
 
 <p align="center">
-  <img src="../images/Treasure%20Cove%20(Level%202).gif" alt="Treasure Cove underwater gameplay, level two">
+  <img src="../images/Treasure%20Cove%20%28Level%202%29.gif" alt="Treasure Cove underwater gameplay, level two">
   <br><sub><i>Treasure Cove — Level 2</i></sub>
 </p>
 
@@ -54,7 +54,7 @@ The cartridge then draws the scenery using a pattern table. Each record describe
 
 ## Bringing the Game to Life
 
-The diver, boat, octopus and fish each have their own update routines. Treasure Cove uses interrupts — periodic signals from the hardware — to schedule these updates during play.
+The diver, boat, octopus and fish each have their own update routines. Treasure Cove uses interrupts — signals from the hardware at scheduled display positions — to schedule these updates during play.
 
 <p align="center">
   <img src="../images/treasure-object-updates.svg" alt="Timed updates for diver, boat, octopus and fish use BIOS drawing and movement services" width="760">

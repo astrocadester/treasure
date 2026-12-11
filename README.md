@@ -1,8 +1,8 @@
 # Treasure Cove
 
-This project reconstructs the Z80 cartridge source for **Treasure Cove**, released in 1983 by Esoterica under the Spectrecade label. The game was designed by Brett Bilbrey, Marion Nalepa and Michael Toth, with music arranged by George Moses.
+This project reconstructs the Z80 cartridge source for **Treasure Cove**, developed by Spectre Systems and released in 1983 by Esoterica under the Spectrecade label. The maintained assembly builds the complete 8 KB released cartridge byte for byte. The game was designed by Brett Bilbrey, Marion Nalepa and Michael Toth, with music arranged by George Moses.
 
-![Treasure Cove gameplay](images/Treasure%20Cove%20(Level%202).gif)
+![Treasure Cove gameplay](images/Treasure%20Cove%20%28Level%202%29.gif)
 
 The player explores a sunken galleon, collecting treasure while avoiding marine life and managing a limited air supply. Treasure Cove uses animated multicolor graphics, continuous three-voice music and an autostart cartridge entry.
 
@@ -25,13 +25,21 @@ The maintained source builds on the 2011 reconstruction by Adam Trionfo and Rich
 
 ## Build
 
-Linux: `./build.sh`
+Linux:
 
-Windows: `build.bat`
+```sh
+./build.sh
+```
+
+Windows:
+
+```bat
+build.bat
+```
 
 The scripts use zmac 1.3, assemble the source into `build/treasure.bin`, verify its 8192-byte size, SHA-1 and exact content against the original archive, then package the verified image. Linux requires zip, unzip and standard coreutils; Windows uses PowerShell. Set ZMAC to an absolute assembler path to override the bundled executable.
 
-The historical reconstruction passed the release build and MAME execution in the maintainer environment on December 11, 2026.
+The maintained `src/treasure.asm` passed the original-ROM build comparison and MAME execution on December 11, 2026.
 
 ## Run in MAME
 
@@ -68,8 +76,13 @@ The cartridge begins with an autostart jump at $2000. Native Z80 code uses the r
 
 See [Treasure Cove Software Architecture](docs/software-architecture.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
 
+## Credits and Source Materials
+
+The historical assembly preserves the work of Adam Trionfo, Richard C. Degler and the original developers. `HVGLIB.H` retains its original credits to Richard C. Degler, Adam Trionfo and Lance F. Squire. The MIT license covers the project's own contributions; the original game, historical assembly, archival documents, artwork and third-party tools retain their respective ownership and applicable terms.
+
 ## References
 
-- [Preliminary source printout](docs/Treasure_Cove_Source_Code_(Preliminary_Version).pdf)
+- [Preliminary source printout](docs/Treasure_Cove_Source_Code_%28Preliminary_Version%29.pdf)
 - [MAME Astrocade software list](https://github.com/mamedev/mame/blob/e5a5a102889d6c62f12e39a4db3e950e4f5d6822/hash/astrocde.xml)
-- [Bally Alley](https://ballyalley.com/)
+- [Original game instructions](docs/treasure%20cove%20%28instructions%29%28color%29%28300%20dpi%29.pdf)
+- [Bally Alley source archive](https://ballyalley.com/ml/ml_source/ml_source.html)

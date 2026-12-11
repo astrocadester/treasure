@@ -1640,7 +1640,7 @@ DOBEEP:
 ; Read the MR/MS keys and select the silence or background score.
 MUSIC:
         IN A,(KEY3)                      ; KEYboard column 3 (left side)
-        BIT 1,A                          ; [is 'MR' key un-pressed?]
+        BIT 1,A                          ; Test MR key
         JR Z,STARTM
         SYSSUK BMUSIC                    ; UPI Begin playing MUSIC
         DW MSTACK                        ; ... Music Stack
@@ -1652,7 +1652,7 @@ MUSIC:
 ; START background Music [if desired]
 STARTM:
         IN A,(KEY2)                      ; KEYboard column 2 (center left)
-        BIT 1,A                          ; [is 'MS' key un-pressed?]
+        BIT 1,A                          ; Test MS key
         RET Z
         SYSSUK BMUSIC                    ; UPI Begin playing MUSIC
         DW MSTACK                        ; ... Music Stack
@@ -2167,7 +2167,7 @@ MUSIC_THEME_REPEAT:
         VOLUME $56,$05                   ; VA = 6, VB = 5, VC= 5
         NOTE3 $5B, E1, G1, C2
         REST $60
-        DB $C1,$5F,$2D                   ; Music jump to L2D5F (BIOS alias of $C3)
+        DB $C1,$5F,$2D                   ; Music jump to MUSIC_SECOND_SECTION (BIOS alias of $C3)
 
 MUSIC_THEME_PHRASE:
         VOLUME $56,$05                   ; VA = 6, VB = 5, VC= 5
@@ -2270,7 +2270,7 @@ MUSIC_SECOND_LOOP:
         NOTE3 $3C, D2, F2, A2
         NOTE3 $78, A1, E2, A2
         REST $60
-        DB $C1,$76,$2E                   ; Music jump to L2E76 (BIOS alias of $C3)
+        DB $C1,$76,$2E                   ; Music jump to MUSIC_THIRD_SECTION (BIOS alias of $C3)
 
 MUSIC_SECOND_PHRASE:
         DB $91                           ; Push music loop count 2 (BIOS alias of $A1)
@@ -2293,7 +2293,7 @@ MUSIC_PHRASE_REPEAT:
         RET
 
 L2E73:
-; QUI[E]T  not used
+; Music stop opcode.
         QUIET
 
 ; Data at $2E74.
@@ -2408,7 +2408,7 @@ MUSIC_THIRD_SECTION:
         REST $30
         REST $30
         REST $30
-        DB $C1,$54,$2C                   ; Music jump to L2C54 (BIOS alias of $C3)
+        DB $C1,$54,$2C                   ; Music jump to MSCORE (BIOS alias of $C3)
 
 ; Four data bytes at $2FFC; origin undetermined.
         DB $00
