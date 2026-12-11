@@ -1,99 +1,99 @@
-# Interpreter Architecture
+# Treasure Cove Software Architecture
 
-Treasure Cove combines native Z80 game control, the resident Astrocade UPI and music interpreters, an indexed interrupt dispatcher and a pattern-record processor.
+Treasure Cove brings an underwater world to life with animated sea creatures, colorful scenery and a continuous musical soundtrack. Its developers combined Z80 assembly language with the graphics and sound services built into the Astrocade operating system.
 
-## UPI Interpreter
+The operating system includes two interpreters. An interpreter reads a sequence of commands and carries out the requested operations. The UPI (User Program Interface) interpreter gives the game access to drawing and system services. The music interpreter plays musical scores and sound effects.
 
-The released source contains 46 SYSTEM and 36 SYSSUK invocation sites, six DO tokens and one DONT token. SYSTEM emits RST $38 and an even service token for register arguments. SYSSUK emits RST $38 and token+1 for inline arguments.
+<p align="center">
+  <img src="../images/treasure-execution.svg" alt="Treasure Cove game control uses the Astrocade UPI and music interpreters" width="760">
+  <br><sub><i>Treasure Cove Software Architecture</i></sub>
+</p>
 
-The startup stream uses INTPC, COLSET, SETOUT, RECTAN, STRDIS twice, BMUSIC and XINTC. The resident BIOS decodes and executes these services.
+## Drawing the Underwater World
 
-## Object Dispatch
+<p align="center">
+  <img src="../images/Treasure%20Cove%20(Level%202).gif" alt="Treasure Cove underwater gameplay, level two">
+  <br><sub><i>Treasure Cove — Level 2</i></sub>
+</p>
 
-INT2 increments COUNT modulo six, reads the active table pointer SUBV1 ($4F6D), indexes a little-endian routine address by COUNT*2, pushes MAGIC1 as a native return address and executes JP (HL).
+The game builds its screens from text, rectangles and graphic patterns. The Astrocade provides routines for these operations, allowing the developers to describe the scene as a sequence of drawing commands.
 
-| SUBTAB ($2B62) | SUBTB2 ($2B6E) |
-| --- | --- |
-| $26C7 DVRRTN | $26C7 DVRRTN |
-| $277F BOMOV | $277F BOMOV |
-| $27B5 OCT | $27B5 OCT |
-| $2871 FISH1 | $2883 FISH4 |
-| $2877 FISH2 | $2889 FISH5 |
-| $287D FISH3 | $288F FISH6 |
+The following excerpt from the title-screen initialization shows how the developers use the UPI interpreter. Each drawing command is followed by its parameters, such as position, dimensions or a reference to a string.
 
-LIMIT initializes SUBV1 and SUBV2 ($4F6F). OCT exchanges the pointers on each invocation. MAGIC1 restores IX/IY and alternate register context, schedules INT1 and returns. INSTAT guards object drawing. DPTAB follows at $2B7A and supplies diver animation pattern addresses.
+```asm
+        SYSTEM  INTPC           ; Begin interpreting commands
 
-## Pattern Processing
+        DO      COLSET          ; Set the initial palette
+        DW      $3131
 
-NEXPAT traverses four-byte X/Y/pattern-pointer records from BC, invokes BIOS WRITP using OR drawing and terminates on X=$FF. PATTAB and GPTAB supply screen composition records.
+        DO      SETOUT          ; Configure the display
+        DB      190,26,0
 
-## Music Interpreter
+        DO      RECTAN          ; Draw a rectangle
+        DB      0,87,160,8,$55
 
-The background score begins at $2C54 (MSCORE in the preliminary transcription), with an additional entry at $2D5F. The silence loop begins at $327A. HOMER, MDEAD and DING supply sound effects near the end of the cartridge.
+        DO      STRDIS          ; Display TREASURE
+        DB      38,1,$4C
+        DW      TREAS
 
-Music bytecode includes NOTE3, MASTER, VOLUME, REST, LEGSTA, DSJNZ and interpreted CALL, JUMP and RET operations.
+        DO      STRDIS          ; Display COVE
+        DB      92,16,$4C
+        DW      COVE
 
-### Music Opcode Aliases
+        DO      BMUSIC          ; Begin background music
+        DW      MSTACK
+        DB      $FC
+        DW      L2C54
 
-The [BIOS music decoder](https://github.com/lizard43/astrocade-bios/blob/main/src/BIOS.asm#L1313-L1489) implements these encodings:
-
-| Operation | Cartridge opcode | Equivalent encoding |
-| --- | --- | --- |
-| Push 2 | $91 | $A1 |
-| Absolute jump | $C1 | $C3 |
-| Decrement stack and branch | $C0 | $C0 |
-| Call | $CD | $CD |
-| Return | $C9 | $C9 |
-
-MO1 selects exactly $90 for VOICEM. MO2 pushes (opcode AND $0F)+1 for $91–$AF. MO4 handles $C0 decrement-and-branch. MO41 handles $C9 return. MO43 reads an absolute target and branches for low nibble <4; the call path pushes the continuation through MO44. These decoder-supported aliases are part of the original released byte stream.
-
-### Sound Effect Context Injection
-
-DOBEEP inserts a music subroutine into the active score by manipulating the resident interpreter's execution context. LIMIT constructs the six-byte MUZRET program in RAM.
-
-| Address | BIOS symbol / purpose |
-| --- | --- |
-| $4F58–$4F5D | MUZRET generated bytecode |
-| $4FCE | MUZPC |
-| $4FD0 | MUZSP |
-| $4FD2 | PVOLAB |
-| $4FD3 | PVOLMC |
-| $4FD4 | VOICES |
-| $4FEA | DURAT |
-| $4FF9 | PRIOR |
-
-DOBEEP disables interrupts, copies the voice mask and preset volumes into MUZRET, pushes the current music PC high then low on the downward music stack, installs the effect PC, stores the updated stack pointer and enables interrupts.
-
-```text
-$4F58  90 mask        VOICEM
-$4F5A  B0 volAB volMC VOLUME
-$4F5D  C9             RET
+        DONT    XINTC           ; Return to game code
 ```
 
-The effect stream jumps to MUZRET, restoring audio parameters and returning to the saved score continuation. MUZCPU loads HL from MUZPC and IX from MUZSP; MUZ999 stores both registers. TIMEZ invokes MUZCPU when the active duration counts down to zero.
+The interpreter processes each operation in turn. For example, RECTAN draws a rectangle 160 pixels wide and eight pixels high at position (0,87). STRDIS displays the two words of the title at their specified screen positions.
 
-The saved context comprises the continuation address, voice mask and preset volumes. The duration, articulation and hardware tone state follow the existing music processor and effect stream. MUZRET provides a shared six-byte restoration sequence.
+The cartridge then draws the scenery using a pattern table. Each record describes where to place a graphic and which pattern to draw. The game's NEXPAT routine reads these records and calls the operating system's pattern-writing service. This gives the developers a compact way to arrange a complicated scene from reusable artwork.
 
-## Released ROM Organization
+## Bringing the Game to Life
 
-The original treasure.zip member contains 8192 bytes. The complete byte scan verified CRC32 $1447F854 and examined printable ASCII runs of at least five bytes, repeated-byte runs of at least eight bytes and consecutive little-endian cartridge address words on both alignments.
+The diver, boat, octopus and fish each have their own update routines. Treasure Cove uses interrupts — periodic signals from the hardware — to schedule these updates during play.
 
-| Address | Contents |
-| --- | --- |
-| $2A92 | Fish descriptor pointers |
-| $2B62 | Object dispatch tables and diver pattern pointers |
-| $2BEC, $2C18 | Screen pattern records |
-| $2D5C–$2D5E | F0 00 55; QUIET opcode and adjacent data |
-| $2FFC–$2FFF | 00 4D 4A 4E; ASCII MJN, origin undetermined |
-| $381B–$3824 | 45 00 15 40 15 90 41 40 05 00; possible graphics fragment |
-| $3F20–$3F6F | 80 zero bytes of padding |
+<p align="center">
+  <img src="../images/treasure-object-updates.svg" alt="Timed updates for diver, boat, octopus and fish use BIOS drawing and movement services" width="760">
+  <br><sub><i>Treasure Cove Object Updates</i></sub>
+</p>
 
-The remaining printable and address-like sequences include game messages, designer credits, native instructions, music streams and graphic patterns.
+The scheduler selects one routine at a time from a table of addresses. Two tables share the diver, boat and octopus routines and alternate between groups of three fish. As the octopus is updated, it exchanges the active and alternate tables.
 
-## References
+The operating system's vector services help move and draw the objects. A vector record holds an object's position, movement and other state. The game also swaps between alternate graphic patterns to animate the fish as they swim.
 
-- [Released cartridge source](../src/treasdis.asm)
-- [BIOS equates and macros](../src/HVGLIB.H)
-- [Preliminary transcription](../src/TreasPRE.asm)
-- [Astrocade BIOS source](https://github.com/lizard43/astrocade-bios/blob/main/src/BIOS.asm)
-- [Astrocade BIOS RAM definitions](https://github.com/lizard43/astrocade-bios/blob/main/src/BIOS.H)
+This arrangement distributes the work across successive interrupts and gives each object a dedicated routine for its behavior.
+
+## Music and Sound Effects
+
+The musical score continues during play. Collecting a pearl, reaching the boat and losing a diver trigger their own sound effects.
+
+The Astrocade music interpreter reads commands describing notes, duration, volume, rests and musical control flow. Treasure Cove's developers use its ability to call and return from musical sequences to insert sound effects into the active score.
+
+<p align="center">
+  <img src="../images/treasure-music-resume.svg" alt="A sound effect temporarily interrupts the background score, restores audio parameters and resumes the score" width="760">
+  <br><sub><i>Sound Effect Insertion and Music Resumption</i></sub>
+</p>
+
+The cartridge's DOBEEP routine saves the position of the background score on the music interpreter's own stack. It also saves the voice selection and volume settings. It then directs the interpreter to the requested effect.
+
+At the end of the effect, the interpreter executes a tiny program that the game has constructed in RAM:
+
+```text
+Set the saved voice selection
+Set the saved volumes
+Return to the background score
+```
+
+This six-byte program, named MUZRET, is an example of runtime-generated interpreted code. Its return instruction resumes the saved musical continuation. The sound effect and the interpreter's timer govern note timing and the remaining audio state.
+
+The released music also makes use of alternate instruction encodings supported by the BIOS decoder. The notes, loops, calls and effects are preserved in the annotated cartridge source.
+
+## Exploring the Source
+
+The [annotated Z80 source](../src/treasdis.asm) contains the drawing sequences, object update tables, music scores and sound effects discussed here. The [Astrocade BIOS source](https://github.com/lizard43/astrocade-bios) provides the corresponding graphics and music interpreter implementations.
+
+For the history of the surviving developer listing and the reconstructed cartridge, see [Source History](source-history.md).
