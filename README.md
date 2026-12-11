@@ -13,6 +13,7 @@ The source preserves the 2011 reconstruction by Adam Trionfo and Richard C. Degl
 | Path | Contents |
 | --- | --- |
 | `src/treasdis.asm` | Annotated Z80 source |
+| `src/TreasPRE.asm` | 2010 transcription of the preliminary developer listing |
 | `src/HVGLIB.H` | Astrocade BIOS equates and macros |
 | `tools/` | Bundled Linux and Windows zmac assemblers |
 | `docs/` | Preliminary original source, instructions and memory definitions |
@@ -62,7 +63,9 @@ The [source reconciliation](docs/source-reconciliation.md) compares the prelimin
 
 ## Runtime Architecture
 
-The cartridge begins with an autostart jump at $2000. Native Z80 code uses the resident BIOS UPI interpreter, graphics services and vector records. Six 18-byte fish vector records begin at $4E88. The resident BMUSIC interpreter plays the background score at $2C54 or the silence score at $327A, selected through the keyboard MR/MS controls.
+The cartridge begins with an autostart jump at $2000. Native Z80 code uses the resident BIOS UPI interpreter, graphics services and vector records. Six 18-byte fish vector records begin at $4E88. The resident music interpreter plays the background score at $2C54 or the silence score at $327A, selected through the keyboard MR/MS controls. The cartridge schedules object updates through indexed interrupt dispatch tables and injects sound effects into the active music stream through a RAM-generated restoration program.
+
+See [Interpreter Architecture](docs/interpreter.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
 
 ## References
 
