@@ -57,15 +57,15 @@ The preliminary set is an assembly derived from a preliminary source printout, a
 
 ![Treasure Cove Z80 memory map](images/treasure-memory-map.svg)
 
-## Source Reconciliation
+## Source History
 
-The [source reconciliation](docs/source-reconciliation.md) compares the preliminary developer listing, preliminary cartridge image and released reconstruction.
+[Source History](docs/source-history.md) traces the original developer listing, its transcription and the byte-exact reconstruction of the released cartridge.
 
 ## Runtime Architecture
 
 The cartridge begins with an autostart jump at $2000. Native Z80 code uses the resident BIOS UPI interpreter, graphics services and vector records. Six 18-byte fish vector records begin at $4E88. The resident music interpreter plays the background score at $2C54 or the silence score at $327A, selected through the keyboard MR/MS controls. The cartridge schedules object updates through indexed interrupt dispatch tables and injects sound effects into the active music stream through a RAM-generated restoration program.
 
-See [Interpreter Architecture](docs/interpreter.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
+See [Treasure Cove Software Architecture](docs/interpreter.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
 
 ## References
 
