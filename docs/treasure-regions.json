@@ -1,0 +1,29 @@
+{
+  "format": "dna-rom-region-layout",
+  "version": 1,
+  "regions": [
+    {
+      "addressSpace": "maincpu",
+      "start": 8192,
+      "size": 8192,
+      "flags": "0",
+      "chips": [
+        {
+          "file": "treasure.bin",
+          "offset": 0,
+          "size": 8192,
+          "crc32": "1447f854",
+          "sha1": "3c2a01b0b73664be5b332db2a0d7a91bdee2fdab",
+          "dumpStatus": "dumped"
+        }
+      ],
+      "mirrors": []
+    }
+  ],
+  "source": {
+    "repository": "mamedev/mame",
+    "commit": "e5a5a102889d6c62f12e39a4db3e950e4f5d6822",
+    "driver": "hash/astrocde.xml",
+    "url": "https://github.com/mamedev/mame/blob/e5a5a102889d6c62f12e39a4db3e950e4f5d6822/hash/astrocde.xml"
+  }
+}
