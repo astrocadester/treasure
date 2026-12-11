@@ -2,7 +2,7 @@
   "format": "dna-memory-map",
   "version": 1,
   "cpu": "Z80",
-  "name": "Treasure Cove development",
+  "name": "Treasure Cove",
   "entry": 8192,
   "regions": [
     {
@@ -17,7 +17,7 @@
       "kind": "rom",
       "start": 8192,
       "bytes": 8192,
-      "file": "treasdis.bin",
+      "file": "treasure.bin",
       "offset": 0
     },
     {
