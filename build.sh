@@ -11,12 +11,12 @@ fi
 command -v "$zmac_bin" >/dev/null 2>&1 || fail 'zmac 1.3 not found'
 zmac_bin=$(command -v "$zmac_bin")
 zmac_bin=$(realpath "$zmac_bin")
-[[ -f src/treasdis.asm && -f src/HVGLIB.H ]] || fail 'Missing source or HVGLIB.H'
+[[ -f src/treasure.asm && -f src/HVGLIB.H ]] || fail 'Missing source or HVGLIB.H'
 [[ -f roms/original/treasure.zip ]] || fail 'Missing original ROM reference'
 mkdir -p build roms
 rm -f build/treasure.bin build/treasure.lst build/treasure-reference.bin roms/treasure.zip
 echo '[1/3] Assemble complete Z80 source'
-(cd src && "$zmac_bin" -o ../build/treasure.bin -x ../build/treasure.lst treasdis.asm) || fail 'Assembly failed'
+(cd src && "$zmac_bin" -o ../build/treasure.bin -x ../build/treasure.lst treasure.asm) || fail 'Assembly failed'
 [[ -s build/treasure.bin ]] || fail 'Missing assembled image'
 size=$(stat -c %s build/treasure.bin)
 (( size == 8192 )) || fail "Expected 8192 bytes, got $size"

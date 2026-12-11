@@ -3,14 +3,14 @@ setlocal
 cd /d "%~dp0"
 rem Treasure Cove original Z80 cartridge build - zmac 1.3, no Python.
 if not defined ZMAC set "ZMAC=%CD%\tools\zmac.exe"
-if not exist "src\treasdis.asm" exit /b 1
+if not exist "src\treasure.asm" exit /b 1
 if not exist "src\HVGLIB.H" exit /b 1
 if not exist "roms\original\treasure.zip" exit /b 1
 if not exist build mkdir build
 del /q "build\treasure.bin" "build\treasure.lst" "roms\treasure.zip" >nul 2>&1
 echo [1/3] Assemble complete Z80 source
 pushd src
-"%ZMAC%" -o ..\build\treasure.bin -x ..\build\treasure.lst treasdis.asm
+"%ZMAC%" -o ..\build\treasure.bin -x ..\build\treasure.lst treasure.asm
 set "ASSEMBLY_RESULT=%ERRORLEVEL%"
 popd
 if not "%ASSEMBLY_RESULT%"=="0" exit /b 1

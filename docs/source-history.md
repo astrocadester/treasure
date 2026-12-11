@@ -38,14 +38,14 @@ The two source generations also show how the software evolved. The released titl
 
 ## Rebuilding the Released Cartridge
 
-The reconstructed assembly reproduces the complete 8 KB released program. The project includes Linux and Windows build scripts that assemble the source and compare the generated cartridge byte for byte with the original ROM image.
+The maintained [treasure.asm](../src/treasure.asm) builds on the complete 8 KB reconstruction, preserving original developer vocabulary and adding consistent comments, graphics rows and interpreter annotations. The project includes Linux and Windows build scripts that assemble the source and compare the generated cartridge byte for byte with the original ROM image.
 
 The preliminary listing, transcription and preliminary ROM are retained as historical references alongside the released program.
 
 ## Source Materials
 
 - [Original preliminary developer listing](Treasure_Cove_Source_Code_(Preliminary_Version).pdf) — supplied by Brett Bilbrey in 2009.
-- [Preliminary assembly transcription](../src/TreasPRE.asm) — Adam Trionfo, 2010.
-- [Released cartridge reconstruction](../src/treasdis.asm) — Adam Trionfo and Richard C. Degler, 2011.
+- [Preliminary assembly transcription](../src/original/TreasPRE.asm) — Adam Trionfo, 2010.
+- [Released cartridge reconstruction](../src/original/treasdis.asm) — Adam Trionfo and Richard C. Degler, 2011.
 - [Bally Alley source archive](https://ballyalley.com/ml/ml_source/ml_source.html).
 - [Software Architecture](software-architecture.md) — illustrated explanation of the game's execution architecture.

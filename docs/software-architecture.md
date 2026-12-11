@@ -43,7 +43,7 @@ The following excerpt from the title-screen initialization shows how the develop
         DO      BMUSIC          ; Begin background music
         DW      MSTACK
         DB      $FC
-        DW      L2C54
+        DW      MSCORE
 
         DONT    XINTC           ; Return to game code
 ```
@@ -94,6 +94,6 @@ The released music also makes use of alternate instruction encodings supported b
 
 ## Exploring the Source
 
-The [annotated Z80 source](../src/treasdis.asm) contains the drawing sequences, object update tables, music scores and sound effects discussed here. The [Astrocade BIOS source](https://github.com/lizard43/astrocade-bios) provides the corresponding graphics and music interpreter implementations.
+The [annotated Z80 source](../src/treasure.asm) contains the drawing sequences, object update tables, music scores and sound effects discussed here. The [Astrocade BIOS source](https://github.com/lizard43/astrocade-bios) provides the corresponding graphics and music interpreter implementations.
 
 For the history of the surviving developer listing and the reconstructed cartridge, see [Source History](source-history.md).

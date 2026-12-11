@@ -6,14 +6,15 @@ This project reconstructs the Z80 cartridge source for **Treasure Cove**, releas
 
 The player explores a sunken galleon, collecting treasure while avoiding marine life and managing a limited air supply. Treasure Cove uses animated multicolor graphics, continuous three-voice music and an autostart cartridge entry.
 
-The source preserves the 2011 reconstruction by Adam Trionfo and Richard C. Degler, based in part on a preliminary source printout supplied by Brett Bilbrey. Revision .13 records a byte-for-byte reconstruction of the released cartridge.
+The maintained source builds on the 2011 reconstruction by Adam Trionfo and Richard C. Degler and the preliminary developer listing supplied by Brett Bilbrey. Both historical assembly files are preserved in `src/original/`.
 
 ## Project Layout
 
 | Path | Contents |
 | --- | --- |
-| `src/treasdis.asm` | Annotated Z80 source |
-| `src/TreasPRE.asm` | 2010 transcription of the preliminary developer listing |
+| `src/treasure.asm` | Maintained Z80 source with inline graphics and music annotations |
+| `src/original/treasdis.asm` | 2011 released cartridge reconstruction |
+| `src/original/TreasPRE.asm` | 2010 transcription of the preliminary developer listing |
 | `src/HVGLIB.H` | Astrocade BIOS equates and macros |
 | `tools/` | Bundled Linux and Windows zmac assemblers |
 | `docs/` | Preliminary original source, instructions and memory definitions |
@@ -30,7 +31,7 @@ Windows: `build.bat`
 
 The scripts use zmac 1.3, assemble the source into `build/treasure.bin`, verify its 8192-byte size, SHA-1 and exact content against the original archive, then package the verified image. Linux requires zip, unzip and standard coreutils; Windows uses PowerShell. Set ZMAC to an absolute assembler path to override the bundled executable.
 
-Release build and MAME execution passed in the maintainer environment on December 11, 2026.
+The historical reconstruction passed the release build and MAME execution in the maintainer environment on December 11, 2026.
 
 ## Run in MAME
 
