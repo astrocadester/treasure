@@ -1,35 +1,67 @@
-# treasure
-Treasure Cove Astrocade cartridge
+# Treasure Cove
 
-Treasure Cove is a 1983 Bally Astrocade cartridge developed by Brett Bilbrey for Spectre Systems and published by Esoterica under the Spectrecade label. It was one of the earliest third-party cartridges for the system and stands out for its continuous three-voice music, multi-colored animated sprites, and autostart behavior.
+This project reconstructs the Z80 cartridge source for **Treasure Cove**, released in 1983 by Esoterica under the Spectrecade label. The game was designed by Brett Bilbrey, Marion Nalepa and Michael Toth, with music arranged by George Moses.
 
-• Gameplay & Audio: You play as a diver collecting sunken treasure from a shipwreck while avoiding hazardous marine life across stages, backed by a continuous three-voice soundtrack.
+![Treasure Cove gameplay](images/Treasure%20Cove%20(Level%202).gif)
 
+The player explores a sunken galleon, collecting treasure while avoiding marine life and managing a limited air supply. Treasure Cove uses animated multicolor graphics, continuous three-voice music and an autostart cartridge entry.
 
-• Developer & Publisher: Created by Brett Bilbrey (Spectre Systems) and released through Spectrecade (Esoterica) in 1983, with music arranged by George Moses.
+The source preserves the 2011 reconstruction by Adam Trionfo and Richard C. Degler, based in part on a preliminary source printout supplied by Brett Bilbrey. Revision .13 records a byte-for-byte reconstruction of the released cartridge.
 
-The game was designed by Bilbrey, Marion Nalepa and Michael Toth.
+## Project Layout
 
+| Path | Contents |
+| --- | --- |
+| `src/treasdis.asm` | Annotated Z80 source |
+| `src/HVGLIB.H` | Astrocade BIOS equates and macros |
+| `tools/` | Bundled Linux and Windows zmac assemblers |
+| `docs/` | Preliminary original source, instructions and memory definitions |
+| `images/` | Cartridge artwork, gameplay and memory map |
+| `roms/original/` | Released and preliminary cartridge references |
+| `build/` | Generated intermediate files |
+| `roms/treasure.zip` | Verified generated cartridge |
 
-• Autostart Behavior: Unlike most Bally Astrocade cartridges that take you to the standard system menu first, Treasure Cove uses an autostart jump ($C3 at $2000) to boot straight into its title mural when powered on or reset. 
+## Build
 
-The disassembly establishes six 18-byte vector records, original boat/octopus/diver drawing code and substantial use of BIOS graphics services.
+Linux: `./build.sh`
 
-Treasure Cove takes the other audio approach: it explicitly uses the resident BIOS BMUSIC interpreter.
-Two original music programs
-$2C54	Background music, with notes, volume changes, calls and loops
-$327A	Silence score, repeatedly resting until music changes
+Windows: `build.bat`
 
-The native code uses the keyboard's MR/MS controls to choose which score the BIOS plays.
+The scripts use zmac 1.3, assemble the source into `build/treasure.bin`, verify its 8192-byte size, SHA-1 and exact content against the original archive, then package the verified image. Linux requires zip, unzip and standard coreutils; Windows uses PowerShell. Set ZMAC to an absolute assembler path to override the bundled executable.
 
+Local assembly and emulator qualification are pending for this baseline.
 
-adams review:
+## Run in MAME
 
-Treasure Cove
+With the Astrocade system BIOS available in the configured ROM path:
 
-by Spectrecade, $32.95 U.S.
+```sh
+mame astrocde -cart build/treasure.bin -window -skip_gameinfo
+```
 
-This unique sea adventure takes you to El Bayo del Matta Fisha, or the bay of deadly fish. You are a scuba diver, searching for treasure from a lost Spanish galleon. You must swim down from your ship, toward the bottom of the bay, all the while avoiding many different sea creatures that try to stop you, and being careful not to exhaust your limited air supply. You may swim at one of two speeds (the trigger makes you swim faster) but swimming faster, although it is handy, exhausts air more quickly. The treasure must be collected one bit at a time (no pun intended), and once all treasure is collected from one part of the bay, you will be transported to another part, where more, different, and more deadly fish await you.
+## ROM Organization
 
-Treasure Cove (Level 2)
-This game is a great display of the super animation that your Astrocade is capable of, as every character on the screen is multi-colored, and animated. I have seen over seven characters on the screen at a time with no blinking! Special features of the game are a constantly playing three-voice musical score, with two pirate hits, and the lack of a normal menu before game play. Instead of the menu, as soon as you plug in the cart and press reset, you will see a beautifully detailed graphic mural of the sunken pirate ship, fish, a rainbow-colored title, and your diver. In all, this game is a super buy, and will keep you entertained for some time to come. There are 20 levels, and I have never even heard of anyone making it past level 8! A variety of fish and thrills await you in Treasure Cove.
+| Set | Member | Address | Size | CRC32 |
+| --- | --- | --- | ---: | --- |
+| treasure | treasure.bin | $2000–$3FFF | 8192 | 1447f854 |
+| treasurep | treasurp.bin | $2000–$2FFF | 4096 | 5379aabf |
+
+Released SHA-1: `3c2a01b0b73664be5b332db2a0d7a91bdee2fdab`.
+
+Preliminary SHA-1: `640c4a70ebaa937f8d9c532f6cd9cb67f34be037`.
+
+The preliminary set is an assembly derived from a preliminary source printout, according to the [MAME software list](https://github.com/mamedev/mame/blob/e5a5a102889d6c62f12e39a4db3e950e4f5d6822/hash/astrocde.xml). It is preserved separately; the current build targets the release.
+
+## Memory Map
+
+![Treasure Cove Z80 memory map](images/treasure-memory-map.svg)
+
+## Runtime Architecture
+
+The cartridge begins with an autostart jump at $2000. Native Z80 code uses the resident BIOS UPI interpreter, graphics services and vector records. Six 18-byte fish vector records begin at $4E88. The resident BMUSIC interpreter plays the background score at $2C54 or the silence score at $327A, selected through the keyboard MR/MS controls.
+
+## References
+
+- [Preliminary source printout](docs/Treasure_Cove_Source_Code_(Preliminary_Version).pdf)
+- [MAME Astrocade software list](https://github.com/mamedev/mame/blob/e5a5a102889d6c62f12e39a4db3e950e4f5d6822/hash/astrocde.xml)
+- [Bally Alley](https://ballyalley.com/)

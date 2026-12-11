@@ -1,2 +1,4 @@
-build/
-cfg/
+/build/
+/roms/*.zip
+/roms/*.bin
+!/roms/original/
