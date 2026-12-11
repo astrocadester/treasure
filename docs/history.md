@@ -11,11 +11,11 @@ Treasure Cove is a 1983 Bally Astrocade cartridge developed by Brett Bilbrey for
 The game was designed by Bilbrey, Marion Nalepa and Michael Toth.
 
 
-• Autostart Behavior: Unlike most Bally Astrocade cartridges that take you to the standard system menu first, Treasure Cove uses an autostart jump ($C3 at $2000) to boot straight into its title mural when powered on or reset. 
+• Autostart Behavior: Treasure Cove uses an autostart jump ($C3 at $2000) to boot straight into its title mural when powered on or reset. 
 
 The disassembly establishes six 18-byte vector records, original boat/octopus/diver drawing code and substantial use of BIOS graphics services.
 
-Treasure Cove takes the other audio approach: it explicitly uses the resident BIOS BMUSIC interpreter.
+Treasure Cove uses the resident BIOS BMUSIC interpreter for continuous music and sound effects.
 Two original music programs
 $2C54	Background music, with notes, volume changes, calls and loops
 $327A	Silence score, repeatedly resting until music changes
