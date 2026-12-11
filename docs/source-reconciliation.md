@@ -3,7 +3,7 @@
 ## Evidence and Provenance
 
 - Original developer listing: [27-page preliminary printout](Treasure_Cove_Source_Code_(Preliminary_Version).pdf), supplied by Brett Bilbrey in April 2009. Public archival copy: https://ballyalley.com/ml/ml_source/Treasure_Cove_Source_Code_(Preliminary_Version).pdf
-- Preliminary transcription: https://ballyalley.com/ml/ml_source/TreasPRE.asm (identified in the archive index; retrieval pending).
+- Preliminary transcription: https://ballyalley.com/ml/ml_source/TreasPRE.asm (archival URL; local transcription now preserved in [src/TreasPRE.asm](../src/TreasPRE.asm)).
 - Archive index: https://ballyalley.com/ml/ml_source/ml_source.html
 - Released reconstruction: [treasdis.asm](../src/treasdis.asm), revision .13, August 25, 2011. Header records .02 as the preliminary transcription and .10 as the first release-exact reconstruction.
 - Both ROM ZIP members were decompressed and compared in this pass; sizes 4096 and 8192 bytes. Official hashes are recorded in README.
@@ -72,3 +72,31 @@ The release source notes FPULL calls FISHW before polling the trigger; its final
 Bally Alley's contemporary update archive (https://ballyalley.com/whats_new_%28archive%29.html) corroborates the 2010 report of a hang in WRITP after the call at $27DE and Degler's stack-overwrite hypothesis. This is not a proven root cause.
 
 The transcription link was confirmed again from https://www.ballyalley.com/ml/ml_source/ml_source.html; direct retrieval with both host variants and following the archive link failed. No preliminary assembly, byte-exact rebuild or full symbol-aware comparison was performed in this pass. Released source and both ROM archives remain unchanged. The README memory map now uses the Coloring Book visual format and selective ROM landmarks.
+
+## Pass 3 — Preliminary Transcription Comparison
+
+The maintainer supplied src/TreasPRE.asm (Git blob 44f7998da2d2159489d99df0d83ee91fb2bc39c3). Its appended history identifies revision .02, March 3, 2010, and records that handwritten changes were excluded and HALT/POP labels were changed to HALT1/POP1. Preserve the file unchanged. Original-name attribution below means attested in this transcription, subject to those qualifications.
+
+| Preliminary | Released reconstruction | Interpretation |
+| --- | --- | --- |
+| SCROLL ($4F56) | SCROL | Same RAM cell |
+| VBMR ($4FA3) | VBMREG | Diver vector base |
+| VBXCK / VBYCK | VBMREG+VBXCHK / VBMREG+VBYCHK | Absolute field vs base plus offset |
+| EXIT ($02) | XINTC | Same UPI token |
+| MSCORE ($2C54) | L2C54 | Original music score name survives in preliminary source |
+| NULL | L327A | Silence stream moved; byte equivalence not established |
+| DO | DO_1 | Idle loop label |
+| B2 | B_2 | Label spelling |
+| MAGIC | MAGIC1 | Label spelling |
+
+AFISH, ANIM, NOSWAP, FISH1–FISH6, PHONE, NEXPAT, ERASE, UERASE, INTSET, FPULL, PULLED, SCODIS, MUSIC and STARTM all occur in the preliminary source. AFISH uses raw IX offsets 1,2,7,13,14,15,16,17; released source introduces HVGLIB field equates for the standard vector portion, retaining the animation extension. RST $38 / DB VWRITR or VECT becomes SYSTEM VWRITR or VECT. The active bit (7), boundary latch bit (3), timer value (1), pattern swap and six vector bases are preserved. INTSET and NEXPAT likewise retain their instruction sequence apart from symbolic port/UPI notation.
+
+Confirmed changes:
+- ERASE uses identical instructions in both files; CLEAN reduction from $0F13 to $0EF3 unconditionally reduces the clear range by 32 bytes, ending at $4EF3 in release.
+- FPULL/PULLED: preliminary JR NZ,PULLED becomes JR NZ,FPULL, repeating FISHW while polling.
+- GSTART: preliminary begins CALL ERASE; release begins POP HL, LD HL,MUINT, CALL INTSET, then adds a C-key credits display path before common initialization. POP HL discards the outstanding return address on the title-interrupt path; verify stack behavior dynamically.
+- Startup: preliminary proceeds directly from setting $4FEC to loading PATTAB and calling NEXPAT. Release inserts an additional RECTAN call at X=23,Y=86,W=138,H=2,color=$55.
+- MUSIC and STARTM retain keyboard bit tests; preliminary NULL is an inline silence stream ($E1,1,JP NULL), while release points to $327A. MSCORE remains at $2C54.
+- Preliminary vector fields use absolute DEFL expressions (VBMR+offset). HVGLIB.H defines relative offsets; do not substitute these globally without preserving addressing mode.
+
+The preliminary text ends with PEND DEFL $ and END, followed by non-assembly historical prose. A separate verification build must isolate the input through END if required by the assembler, without modifying the archival file. The historical build claim is not a fresh verification against treasurep.zip. No assembler or MAME execution was performed in this connector pass. Next: assemble preliminary input with bundled zmac, establish actual emitted end and padding, compare 4096-byte reference and correlate listing addresses. No release source or ROM modifications.
