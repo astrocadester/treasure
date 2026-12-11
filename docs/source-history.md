@@ -15,7 +15,7 @@ Treasure Cove's surviving source material connects the original 1983 development
 | 2009 | Brett Bilbrey supplies a 27-page preliminary assembly listing. |
 | 2010 | Adam Trionfo transcribes the printed source into an assembly file. |
 | 2011 | Adam Trionfo and Richard C. Degler complete the released cartridge reconstruction. |
-| 2026 | The source project gains a reproducible build, original ROM verification illustrated architectural documentation and a maintained assembly with inline graphics. |
+| 2026 | Build scripts, architectural documentation and reformatted/commented assembly|
 
 The original listing preserves the developers' names for the game's routines, graphics, music and working memory. The 2010 transcription makes that vocabulary available as searchable assembly source.
 
@@ -38,7 +38,7 @@ The two source generations also show how the software evolved. The released titl
 
 ## Rebuilding the Released Cartridge
 
-The maintained [treasure.asm](../src/treasure.asm) builds on the complete 8 KB reconstruction, preserving original developer vocabulary and adding consistent comments, graphics rows and interpreter annotations. The project includes Linux and Windows build scripts that assemble the source and compare the generated cartridge byte for byte with the original ROM image.
+The updated [treasure.asm](../src/treasure.asm) builds on the complete 8 KB reconstruction, preserving original developer vocabulary and adding consistent comments, graphics rows and interpreter annotations. The project includes Linux and Windows build scripts that assemble the source and compare the generated cartridge byte for byte with the original ROM image.
 
 The preliminary listing, transcription and preliminary ROM are retained as historical references alongside the released program.
 

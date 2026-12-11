@@ -1,8 +1,8 @@
 # Treasure Cove Software Architecture
 
-Treasure Cove brings an underwater world to life with animated sea creatures, colorful scenery and a continuous musical soundtrack. Its developers combined Z80 assembly language with the graphics and sound services built into the Astrocade operating system.
+Treasure Cove brings an underwater world to life with animated sea creatures, colorful scenery and a continuous musical soundtrack. Its developers combined Z80 assembly language with the graphics and sound services built into the Astrocade.
 
-The operating system includes two interpreters. An interpreter reads a sequence of commands and carries out the requested operations. The UPI (User Program Interface) interpreter gives the game access to drawing and system services. The music interpreter plays musical scores and sound effects.
+An interpreter reads a sequence of commands and carries out the requested operations. The UPI (User Program Interface) interpreter gives the game access to drawing and system services. The music interpreter plays musical scores and sound effects.
 
 <p align="center">
   <img src="../images/treasure-execution.svg" alt="Treasure Cove game control uses the Astrocade UPI and music interpreters" width="760">
@@ -94,6 +94,6 @@ The released music also makes use of alternate instruction encodings supported b
 
 ## Exploring the Source
 
-The [annotated Z80 source](../src/treasure.asm) contains the drawing sequences, object update tables, music scores and sound effects discussed here. The [Astrocade BIOS source](https://github.com/lizard43/astrocade-bios) provides the corresponding graphics and music interpreter implementations.
+The [annotated Z80 source](../src/treasure.asm) contains the drawing sequences, object update tables, music scores and sound effects discussed here. The Astrocade BIOS source provides the corresponding graphics and music interpreter implementations.
 
 For the history of the surviving developer listing and the reconstructed cartridge, see [Source History](source-history.md).
