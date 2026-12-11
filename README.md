@@ -29,7 +29,7 @@ Windows: `build.bat`
 
 The scripts use zmac 1.3, assemble the source into `build/treasure.bin`, verify its 8192-byte size, SHA-1 and exact content against the original archive, then package the verified image. Linux requires zip, unzip and standard coreutils; Windows uses PowerShell. Set ZMAC to an absolute assembler path to override the bundled executable.
 
-Local assembly and emulator qualification are pending for this baseline.
+Release build and MAME execution passed in the maintainer environment on December 11, 2026.
 
 ## Run in MAME
 
@@ -55,6 +55,10 @@ The preliminary set is an assembly derived from a preliminary source printout, a
 ## Memory Map
 
 ![Treasure Cove Z80 memory map](images/treasure-memory-map.svg)
+
+## Source Reconciliation
+
+The [source reconciliation](docs/source-reconciliation.md) compares the preliminary developer listing, preliminary cartridge image and released reconstruction.
 
 ## Runtime Architecture
 
