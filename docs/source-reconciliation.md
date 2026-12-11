@@ -56,3 +56,19 @@ The release changes after the common startup at $203B: preliminary begins LD BC,
 ## Next Pass
 
 Retrieve the preliminary transcription, verify its generated ROM against treasurep.zip, retain its provenance separately, and compare original labels and source statements against the released reconstruction. Inspect remaining listing pages, then qualify relocation boundaries using labeled code and data. Investigate startup pattern rendering changes, RAM clear length and stack adjustment, and the missing graphics/music region. No source edits were made during this pass.
+
+## Pass 2 — Released Runtime Correlation
+
+The released startup uses SYSTEM INTPC, DO COLSET/SETOUT/RECTAN/STRDIS/BMUSIC and DONT XINTC. It then sets $4FEC to $FF, draws another rectangle (23,86,138,2,$55), and calls NEXPAT with PATTAB. NEXPAT reads X, Y and a little-endian pattern pointer from BC, terminates on X=$FF, and calls SYSTEM WRITP with A=$10 (OR write).
+
+AFISH tests VBSACT in the IX vector record, calls VWRITR with its current pattern, sets VBTIMB=1 and invokes VECT with FISLIM. A latched X boundary deactivates the fish. Otherwise ANIM decrements IX+17, reloads it to 2 when zero, swaps VBOAL/VBOAH with IX+15/16, and calls VWRITR again. FISH1–FISH6 supply separate vector bases to the shared routine. Individual symbol provenance requires the preliminary transcription.
+
+ERASE loads BC=CLEAN and UERASE writes zero at $4000 before LDIR from $4000 to $4001. Released CLEAN=$0EF3 clears $4000–$4EF3 inclusive (3828 bytes), exactly through the sixth 18-byte fish record. Preliminary CLEAN=$0F13 would clear through $4F13 (3860 bytes) if the implementation is unchanged. The difference is 32 bytes; the motivation remains unverified.
+
+INTSET writes VECTOR, sets I from its high byte and outputs the low byte to INFBK. MUSIC selects BMUSIC silence stream $327A or background $2C54 using MR/MS keyboard bits. These routines provide independent application examples for BIOS graphics, vector and music services.
+
+The release source notes FPULL calls FISHW before polling the trigger; its final JR NZ targets FPULL whereas the preliminary source targeted PULLED. This is an annotator-reported behavioral change, not independently verified against the transcription.
+
+Bally Alley's contemporary update archive (https://ballyalley.com/whats_new_%28archive%29.html) corroborates the 2010 report of a hang in WRITP after the call at $27DE and Degler's stack-overwrite hypothesis. This is not a proven root cause.
+
+The transcription link was confirmed again from https://www.ballyalley.com/ml/ml_source/ml_source.html; direct retrieval with both host variants and following the archive link failed. No preliminary assembly, byte-exact rebuild or full symbol-aware comparison was performed in this pass. Released source and both ROM archives remain unchanged. The README memory map now uses the Coloring Book visual format and selective ROM landmarks.
