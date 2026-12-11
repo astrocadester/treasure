@@ -65,7 +65,7 @@ The preliminary set is an assembly derived from a preliminary source printout, a
 
 The cartridge begins with an autostart jump at $2000. Native Z80 code uses the resident BIOS UPI interpreter, graphics services and vector records. Six 18-byte fish vector records begin at $4E88. The resident music interpreter plays the background score at $2C54 or the silence score at $327A, selected through the keyboard MR/MS controls. The cartridge schedules object updates through indexed interrupt dispatch tables and injects sound effects into the active music stream through a RAM-generated restoration program.
 
-See [Treasure Cove Software Architecture](docs/interpreter.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
+See [Treasure Cove Software Architecture](docs/software-architecture.md) for the UPI services, object dispatcher, pattern processor and music interpreter integration.
 
 ## References
 

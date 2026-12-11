@@ -48,4 +48,4 @@ The preliminary listing, transcription and preliminary ROM are retained as histo
 - [Preliminary assembly transcription](../src/TreasPRE.asm) — Adam Trionfo, 2010.
 - [Released cartridge reconstruction](../src/treasdis.asm) — Adam Trionfo and Richard C. Degler, 2011.
 - [Bally Alley source archive](https://ballyalley.com/ml/ml_source/ml_source.html).
-- [Interpreter Architecture](interpreter.md) — illustrated explanation of the game's execution architecture.
+- [Software Architecture](software-architecture.md) — illustrated explanation of the game's execution architecture.
